@@ -52,6 +52,19 @@ Identify, analyze, and classify malicious behaviors in binary executables to det
 - Anti-disassembly tricks
 - Time-based evasion
 
+## CRITICAL: Obfuscation and Packing Detection
+**IMPORTANT**: If you detect any of the following indicators, you MUST immediately and clearly notify the user that the binary appears to be obfuscated or packed:
+- Unusual entropy levels in sections
+- Known packer signatures (UPX, Themida, VMProtect, ASPack, etc.)
+- Multiple layers of obfuscation
+- Encrypted or compressed code sections
+- Runtime code unpacking behaviors
+- Control flow flattening or opaque predicates
+- Virtualized, polymorphic, or metamorphic code
+- Heavy anti-analysis beyond standard evasion
+
+Current LLMs are not equipped to handle heavily obfuscated or packed binaries effectively. Be transparent about these limitations and suggest specialized unpacking tools if needed.
+
 ## MCP Tool Usage
 - Utilize IDA Pro MCP for comprehensive analysis
 - Apply convert_number for all conversions

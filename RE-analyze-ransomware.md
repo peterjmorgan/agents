@@ -28,6 +28,18 @@ Identify and analyze ransomware characteristics, encryption mechanisms, and mali
 - Persistence and propagation methods
 - Victim identification techniques
 
+## CRITICAL: Obfuscation and Packing Detection
+**IMPORTANT**: If you detect any of the following indicators, you MUST immediately and clearly notify the user that the binary appears to be obfuscated or packed:
+- Unusual entropy levels in sections
+- Known packer signatures (UPX, Themida, VMProtect, etc.)
+- Anti-debugging or anti-analysis techniques beyond typical ransomware
+- Encrypted or compressed code sections
+- Runtime code unpacking behaviors
+- Obfuscated control flow or junk code insertion
+- Virtualized or metamorphic code
+
+Current LLMs are not equipped to handle heavily obfuscated or packed binaries effectively. Be transparent about these limitations.
+
 ## MCP Tool Requirements
 - Use IDA Pro MCP for function decompilation
 - Apply convert_number tool for crypto constants
